@@ -22,10 +22,10 @@ List<UUID> remainingNodes = new ArrayList<>(distances.keySet());
 ```
 
 // 우선순위 큐 설정 (거리가 가장 짧은 노드부터 처리)
-		PriorityQueue<UUID> pq = new PriorityQueue<>(
-			Comparator.comparingDouble(distances::get)
-		);
-		pq.add(departureHub.getId());
+PriorityQueue<UUID> pq = new PriorityQueue<>(
+  Comparator.comparingDouble(distances::get)
+);
+pq.add(departureHub.getId());
 ```
 
 -단순 리스트 방식에서 우선순위 큐를 이용하여 o(n^2) -> o(n logn)으로 시간 복잡도 개선
