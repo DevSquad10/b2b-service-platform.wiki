@@ -63,5 +63,23 @@ public void handleStockDecrementRequest(StockDecrementMessage stockDecrementMess
 ```
 
 * 한 번에 하나의 메시지 처리됨
-처리 순서가 보장된다(FIFO)
-> 동일한 큐에서 실행 순서가 보장되므로 성공/실패 응답이 순서대로 반환
+* 처리 순서가 보장된다(FIFO)
+* 동일한 큐에서 실행 순서가 보장되므로 성공/실패 응답이 순서대로 반환
+
+### JPA 비관 락 적용
+
+비관락을 사용해 재고 감소 처리 중 다른 트랜잭션이 같은 상품을 수정하지 못하도록 방지하게끔 했다.
+
+```java
+
+    @Override
+    @Lock(LockModeType.PESSIMISTIC_WRITE) // 비관적 락 적용
+    @Query("SELECT p FROM Product p WHERE p.id = :productId AND p.deletedAt IS NULL")
+    Optional<Product> findByIdWithLock(@Param("productId") UUID productId);
+
+```
+이렇게 설정하면 동일한 상품에 대한 호출이 실행되면 다른 트랜잭션이 해당 상품을 수정할 수 없다
+
+트랜잭션이 끝날 때까지 다른 요청이 같은 상품의 재고를 수정하려고 하면 대기하게된다.
+
+재고 초과 감소 문제를 방지할 수 있음
