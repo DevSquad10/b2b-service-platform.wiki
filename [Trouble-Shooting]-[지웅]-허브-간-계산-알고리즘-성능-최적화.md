@@ -23,7 +23,6 @@ List<UUID> remainingNodes = new ArrayList<>(distances.keySet());
 
 **개선 후 코드**
 ```
-
 // 우선순위 큐 설정 (거리가 가장 짧은 노드부터 처리)
 PriorityQueue<UUID> pq = new PriorityQueue<>(
   Comparator.comparingDouble(distances::get)
@@ -31,5 +30,5 @@ PriorityQueue<UUID> pq = new PriorityQueue<>(
 pq.add(departureHub.getId());
 ```
 
--단순 리스트 방식에서 우선순위 큐를 이용하여 o(n^2) -> o(n logn)으로 시간 복잡도 개선
+-단순 리스트 방식에서 우선순위 큐를 이용하여 o(n^2) -> o(n log n)으로 시간 복잡도 개선
 -전체 그래프가 아닌 현재 필요한 연결 정보만 처리하여 메모리 효율성 향상
