@@ -5,6 +5,8 @@ HUB-TO-HUB RELAY 방식에서 발생한 문제
 
 허브 간 연결 정보를 전부 메모리에 로드하고 단순 리스트로 구현한 다익스트라 알고리즘이 O(n²) 시간 복잡도로 동작하여 허브 확장시 성능 저하의 문제 가능성 발생
 
+
+**개선 전 코드**
 ```
 List<UUID> remainingNodes = new ArrayList<>(distances.keySet());
     while (!remainingNodes.isEmpty()) {
@@ -19,6 +21,7 @@ List<UUID> remainingNodes = new ArrayList<>(distances.keySet());
         }
 ```
 
+**개선 후 코드**
 ```
 
 // 우선순위 큐 설정 (거리가 가장 짧은 노드부터 처리)
