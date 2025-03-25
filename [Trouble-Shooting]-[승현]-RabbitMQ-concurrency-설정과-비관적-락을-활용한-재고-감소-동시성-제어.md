@@ -48,7 +48,20 @@ RabbitMQ가 기본적으로 여러 개의 Consumer를 동시에 실행할 수 �
 
 ### 리스너에 concurrency 옵션 적용
 
-Spring AMQP에서는 @RabbitListener의 concurrency 속성을 설정하면 동시에 실행될 소비자(Consumer) 수를 조절할 수 있다는 것을 찾았다. 
- concurrency 가 설정되지않으면 RabbitMQ는 최대한 많은 Consumer를 생성하여 병렬 처리를 수행하게된다. <br>
+Spring AMQP에서는 @RabbitListener의 concurrency 속성을 설정하면 동시에 실행될 소비자(Consumer) 수를 조절할 수 있다는 것을 찾았다.  <br>
+
+concurrency 가 설정되지않으면 RabbitMQ는 최대한 많은 Consumer를 생성하여 병렬 처리를 수행하게된다.
 
 하지만 concurrency = "1" 로 설정하면 하나의 Consumer만 실행되므로 메시지의 순서대로 처리된다.
+
+```java
+@RabbitListener(queues = "${stockMessage.queue.stock.request}", concurrency = "1")
+public void handleStockDecrementRequest(StockDecrementMessage stockDecrementMessage) {
+    productEventService.decreaseStock(stockDecrementMessage);
+}
+
+```
+
+* 한 번에 하나의 메시지 처리됨
+처리 순서가 보장된다(FIFO)
+> 동일한 큐에서 실행 순서가 보장되므로 성공/실패 응답이 순서대로 반환
