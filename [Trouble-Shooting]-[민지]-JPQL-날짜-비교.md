@@ -2,12 +2,11 @@
 
 ## 문제정의
 * 문제 : 배송 기한이 오늘 날짜와 일치하는 배송관리자 목록이 존재하지만, 목록 조회 건수 0
-문제라고 생각한 이유
 * 해결과정
 1. 처음 작성한 쿼리
 `@Query("SELECT s FROM Shipping s WHERE s.deadLine = CURRENT_DATE AND s.companyShippingManagerId is Not Null AND s.deletedAt is NULL")
 List<Shipping> findShippingWithDeadlineToday();`
-* 원인1 👍  postgreSQL 에서 Shipping Date 타입이 2025-03-24 09:00:00.000000 timestamp 표시되어 현재 날짜 부분과 비교하기 위한 계산이 필요
+* 원인1 postgreSQL 에서 Shipping Date 타입이 2025-03-24 09:00:00.000000 timestamp 표시되어 현재 날짜 부분과 비교하기 위한 계산이 필요
 
 2. `@Query("SELECT s FROM Shipping s WHERE s.deadLine >= CURRENT_DATE AND s.deadLine < CURRENT_DATE + INTERVAL '1 day' AND s.companyShippingManagerId is Not Null AND s.deletedAt is NULL")`
 
