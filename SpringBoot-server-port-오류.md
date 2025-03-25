@@ -2,15 +2,17 @@
 
 SpringBoot의 포트가 도커의 내부포트인 8080으로 실헹되어야 하는데 외부포트인 19099로 실행이 되어서 FeignClinet요청이 안되는 오류가 있었습니다
 
-![image.png](attachment:40099eab-eb8a-46d3-a303-ae2d4f250df6:image.png)
+###도커 실행 모습
+![image](https://github.com/user-attachments/assets/69d1e268-98aa-4178-8b11-0a55a51b4bc1)
 
-![image.png](attachment:f8300e87-da91-441b-945f-edd5bf5cd6b6:image.png)
+###user application.yml포트 설정 화면
+![image](https://github.com/user-attachments/assets/f9055431-cdb2-4458-87ba-f437b509aeb6)
 
-![image.png](attachment:968cc56f-8a42-42a7-ab87-95e68854f85f:image.png)
+###user server log 화면
+![image](https://github.com/user-attachments/assets/61ae6eb1-dda4-40fd-9ccf-8952d62d6ee6)
 
 ## 해결방법
-
-![image.png](attachment:9e6f1d02-a9ed-403d-821e-fb971faabdf7:image.png)
+<img width="492" alt="image" src="https://github.com/user-attachments/assets/4a807e1f-0f1a-42b2-b589-fdd50527c21b" />
 
 env파일에 SERVER_PORT가 SpringBoot가 실행되면서 SERVER.PORT로 인식되어 application.yml파일에 설정을 덮어 씌어져 19099로 실행되고 있었습니다. 
 
