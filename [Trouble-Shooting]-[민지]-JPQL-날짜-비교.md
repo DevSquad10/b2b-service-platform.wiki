@@ -14,7 +14,8 @@ List<Shipping> findShippingWithDeadlineToday();`
 3. `@Query("SELECT s FROM Shipping s WHERE s.deadLine >= CURRENT_DATE AND s.deadLine < CURRENT_DATE + 1 AND s.companyShippingManagerId is Not Null AND s.deletedAt is NULL")`
 * 원인3 PosgreSQL에서는 날짜 정수를 직접 더할 수 없어 INTERVAL 사용. 하지만 Hibernate의 JPQL에서 지원하지 않아 사용할 수 없음.
 
-### 해결 `@Query("SELECT s FROM Shipping s WHERE s.deletedAt is NULL AND s.companyShippingManagerId is Not Null AND FUNCTION('DATE', s.deadLine) = CURRENT_DATE")`
+### 해결 
+- `@Query("SELECT s FROM Shipping s WHERE s.deletedAt is NULL AND s.companyShippingManagerId is Not Null AND FUNCTION('DATE', s.deadLine) = CURRENT_DATE")`
 
 ### 결과
 - AS IS : 배송 기한이 오늘 날짜와 일치하는 배송 목록 0건 조회
