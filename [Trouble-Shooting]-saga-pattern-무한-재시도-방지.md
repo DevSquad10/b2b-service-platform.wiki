@@ -42,7 +42,7 @@ public void retryCreateShipping(ShippingResponseMessage shippingResponseMessage)
 
 redis를 사용하기전에 간단한 템플릿 설정을 해준다.
 
-```
+```java
 @Configuration
 public class RedisTemplateConfig {
 
@@ -64,7 +64,7 @@ public class RedisTemplateConfig {
 
 ## retryCreateShipping
 
-```
+```java
 	/**
 	 * 배송 생성 실패 시 재시도 요청을 한다.
 	 *
@@ -101,7 +101,7 @@ public class RedisTemplateConfig {
 
 ## findOrderById
 
-```
+```java
 /**
 	 * 주문 ID를 이용해 주문을 조회한다.
 	 *
@@ -119,7 +119,7 @@ public class RedisTemplateConfig {
 ## updateOrderStatus
 
 
-```
+```java
 /**
  * 주문 상태를 업데이트한다.
  *
